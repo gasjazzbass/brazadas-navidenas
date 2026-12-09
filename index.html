@@ -99,53 +99,33 @@
   </footer>
 
   <template id="tpl-nadador">
-    <svg class="nadador-svg" viewBox="0 0 210 100" aria-hidden="true" focusable="false">
-      <g class="estela">
-        <path class="estela-linea" d="M26 52c-9 2-16-4-23 0" fill="none" stroke="#FAFAFA" stroke-width="2.1" stroke-linecap="round" opacity=".7"/>
-        <path class="estela-linea estela-linea-2" d="M30 40c-10-3-16 3-24-1" fill="none" stroke="#FAFAFA" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
-        <path class="estela-linea estela-linea-3" d="M28 66c-9 4-15-1-22 3" fill="none" stroke="#FAFAFA" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
-        <circle class="burbuja" cx="18" cy="46" r="2.4" fill="#FAFAFA" opacity=".8"/>
-        <circle class="burbuja burbuja-2" cx="9" cy="58" r="1.6" fill="#FAFAFA" opacity=".55"/>
-        <circle class="burbuja burbuja-3" cx="20" cy="34" r="1.45" fill="#FAFAFA" opacity=".5"/>
-        <circle class="burbuja burbuja-4" cx="7" cy="42" r="1.05" fill="#FAFAFA" opacity=".4"/>
-        <circle class="burbuja burbuja-5" cx="14" cy="70" r="2" fill="#FAFAFA" opacity=".45"/>
-      </g>
-      <g class="pierna pierna-abajo">
-        <path d="M74 56 C58 64, 44 74, 34 80" fill="none" stroke="#0E1E35" stroke-width="9" stroke-linecap="round"/>
-        <path d="M74 56 C58 64, 44 74, 34 80" fill="none" stroke="#FAFAFA" stroke-width="5.6" stroke-linecap="round"/>
-        <ellipse cx="28" cy="83" rx="8.2" ry="2.8" fill="#FAFAFA" stroke="#0E1E35" stroke-width="1.55" transform="rotate(26 28 83)"/>
-      </g>
-      <g class="pierna pierna-arriba">
-        <path d="M74 46 C58 38, 44 30, 34 24" fill="none" stroke="#0E1E35" stroke-width="9" stroke-linecap="round"/>
-        <path d="M74 46 C58 38, 44 30, 34 24" fill="none" stroke="#FAFAFA" stroke-width="5.6" stroke-linecap="round"/>
-        <ellipse cx="28" cy="21" rx="8.2" ry="2.8" fill="#FAFAFA" stroke="#0E1E35" stroke-width="1.55" transform="rotate(-28 28 21)"/>
-      </g>
-      <g class="brazo brazo-atras">
-        <path d="M122 38 C112 22, 102 13, 92 14 C84 15, 78 22, 80 28" fill="none" stroke="#0E1E35" stroke-width="8.6" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M122 38 C112 22, 102 13, 92 14 C84 15, 78 22, 80 28" fill="none" stroke="#FAFAFA" stroke-width="5.3" stroke-linecap="round" stroke-linejoin="round"/>
-        <ellipse cx="82" cy="30" rx="5.4" ry="3.1" fill="#FAFAFA" stroke="#0E1E35" stroke-width="1.5" transform="rotate(62 82 30)"/>
-      </g>
-      <path class="torso" fill="#FAFAFA" stroke="#0E1E35" stroke-width="1.85" stroke-linejoin="round"
-        d="M138 44 C130 32, 114 30, 98 33 C82 36, 70 41, 64 47 C60 53, 64 62, 76 63 C92 65, 112 60, 128 53 C136 49, 142 46, 138 44Z"/>
-      <path class="malla" fill="currentColor" stroke="#0E1E35" stroke-width="1.45" stroke-linejoin="round"
-        d="M68 47 C64 53, 68 63, 80 64 C92 65, 98 58, 94 51 C88 55, 76 54, 68 47Z"/>
-      <g class="brazo brazo-adelante">
-        <path d="M126 50 C148 52, 168 46, 186 48" fill="none" stroke="#0E1E35" stroke-width="9" stroke-linecap="round"/>
-        <path d="M126 50 C148 52, 168 46, 186 48" fill="none" stroke="#FAFAFA" stroke-width="5.6" stroke-linecap="round"/>
-        <ellipse cx="188" cy="47.5" rx="6.6" ry="3.5" fill="#FAFAFA" stroke="#0E1E35" stroke-width="1.55" transform="rotate(-8 188 47.5)"/>
-        <ellipse cx="184" cy="43.2" rx="2.5" ry="1.55" fill="#FAFAFA" stroke="#0E1E35" stroke-width="1.2" transform="rotate(-46 184 43.2)"/>
-        <circle cx="176" cy="54" r="1.3" fill="#FAFAFA" opacity=".75"/>
-        <circle cx="170" cy="57" r="0.9" fill="#FAFAFA" opacity=".5"/>
-      </g>
+    <svg class="nadador-svg" viewBox="0 0 160 112" aria-hidden="true" focusable="false">
       <g class="cabeza">
-        <circle cx="152" cy="30" r="13.2" fill="currentColor"/>
-        <path d="M152 18.2 A12.2 12.2 0 0 1 152 42.2 Z" fill="#FAFAFA"/>
-        <circle cx="152" cy="30" r="13.2" fill="none" stroke="#0E1E35" stroke-width="1.85"/>
-        <path d="M142 22c5-4 12-5 17-2" fill="none" stroke="#FAFAFA" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>
-        <path d="M146 30.5h12" stroke="#0E1E35" stroke-width="1.7" stroke-linecap="round"/>
-        <ellipse cx="159" cy="30.2" rx="3.5" ry="2.5" fill="#0E1E35"/>
-        <ellipse cx="158.1" cy="29.4" rx="1.15" ry="0.7" fill="#E1F4FF" opacity=".9"/>
-        <path d="M164.2 33.2c1.5.15 2.3 1.15 2.1 2.2" fill="none" stroke="#0E1E35" stroke-width="1.25" stroke-linecap="round"/>
+        <circle cx="66" cy="52" r="26" fill="#FCC1A7" stroke="#0E1E35" stroke-width="2.4"/>
+        <path d="M41.2 50 A26 26 0 0 1 90.8 50 Z" fill="currentColor" stroke="#0E1E35" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M46 52 H84" fill="none" stroke="#0E1E35" stroke-width="2.6" stroke-linecap="round"/>
+        <ellipse cx="78" cy="52" rx="8" ry="5" fill="#18305B" stroke="#0E1E35" stroke-width="1.7"/>
+        <ellipse cx="76.2" cy="50.6" rx="2.5" ry="1.4" fill="#E1F4FF"/>
+        <path d="M68 64 q7 6 14 0" fill="none" stroke="#0E1E35" stroke-width="1.8" stroke-linecap="round"/>
+      </g>
+      <g class="brazo">
+        <path d="M92 68 C104 46, 118 26, 136 30" fill="none" stroke="#0E1E35" stroke-width="15" stroke-linecap="round"/>
+        <path d="M92 68 C104 46, 118 26, 136 30" fill="none" stroke="#FCC1A7" stroke-width="10.5" stroke-linecap="round"/>
+        <circle cx="138" cy="31" r="8.5" fill="#FCC1A7" stroke="#0E1E35" stroke-width="2.3"/>
+      </g>
+      <g class="olas">
+        <g class="ola ola-1">
+          <path d="M-18 76 C10 66, 34 88, 62 76 S114 64, 178 78" fill="none" stroke="#FAFAFA" stroke-width="9" stroke-linecap="round"/>
+          <path d="M-18 76 C10 66, 34 88, 62 76 S114 64, 178 78" fill="none" stroke="#18305B" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <g class="ola ola-2">
+          <path d="M-18 90 C12 80, 38 102, 66 90 S118 78, 178 92" fill="none" stroke="#FAFAFA" stroke-width="9" stroke-linecap="round"/>
+          <path d="M-18 90 C12 80, 38 102, 66 90 S118 78, 178 92" fill="none" stroke="#0E1E35" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <g class="ola ola-3">
+          <path d="M-18 104 C14 94, 40 114, 68 104 S120 94, 178 106" fill="none" stroke="#FAFAFA" stroke-width="8" stroke-linecap="round"/>
+          <path d="M-18 104 C14 94, 40 114, 68 104 S120 94, 178 106" fill="none" stroke="#18305B" stroke-width="4.5" stroke-linecap="round"/>
+        </g>
       </g>
     </svg>
   </template>

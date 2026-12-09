@@ -668,8 +668,8 @@ h2 {
   position: absolute;
   top: 50%;
   left: 0;
-  width: 112px;
-  height: 53px;
+  width: 96px;
+  height: 67px;
   z-index: 1;
   transform: translate(0, -50%);
   pointer-events: none;
@@ -677,10 +677,8 @@ h2 {
 
 .nadador-svg {
   display: block;
-  width: 112px;
-  height: 53px;
-  filter: drop-shadow(0 1px 1px rgba(14, 30, 53, 0.35));
-  animation: flotacion 1.8s ease-in-out infinite;
+  width: 96px;
+  height: 67px;
 }
 
 .nadador[data-sede="arguello"] { color: var(--delft); }
@@ -688,61 +686,33 @@ h2 {
 .nadador[data-sede="dean-funes"] { color: var(--ultramarine); }
 .nadador[data-sede="ruta-20"] { color: var(--iris); }
 
-.nadador-svg .brazo,
-.nadador-svg .pierna {
-  transform-box: view-box;
-  transform-origin: 50% 50%;
-}
-
-.nadador-svg .brazo-adelante {
-  transform-origin: 60% 50%;
-  animation: brazada 1.6s ease-in-out infinite;
-}
-
-.nadador-svg .brazo-atras {
-  transform-origin: 58.1% 38%;
-  animation: brazada-atras 1.6s ease-in-out infinite;
-}
-
-.nadador-svg .pierna-arriba {
-  transform-origin: 35.2% 46%;
-  animation: patada 0.72s ease-in-out infinite;
-}
-
-.nadador-svg .pierna-abajo {
-  transform-origin: 35.2% 56%;
-  animation: patada 0.72s ease-in-out infinite reverse;
-}
-
-.nadador-svg .burbuja {
+.nadador-svg .cabeza {
   transform-box: fill-box;
   transform-origin: center;
-  animation: burbuja 1.8s ease-in-out infinite;
+  animation: cabeceo 1.6s ease-in-out infinite;
 }
 
-.nadador-svg .burbuja-2 { animation-delay: -0.45s; }
-.nadador-svg .burbuja-3 { animation-delay: -1.05s; }
-.nadador-svg .burbuja-4 { animation-delay: -0.7s; }
-.nadador-svg .burbuja-5 { animation-delay: -1.3s; }
-
-.nadador-svg .estela-linea {
-  animation: estela 1.8s ease-in-out infinite;
+.nadador-svg .brazo {
+  transform-box: view-box;
+  transform-origin: 57.5% 60.7%;
+  animation: brazada 1.4s ease-in-out infinite;
 }
 
-.nadador-svg .estela-linea-2 { animation-delay: -0.6s; }
-.nadador-svg .estela-linea-3 { animation-delay: -1.1s; }
+.nadador-svg .ola {
+  animation: oleaje 1.8s ease-in-out infinite;
+}
 
-.nadador[data-sede="cerro"] .nadador-svg,
-.nadador[data-sede="cerro"] .brazo,
-.nadador[data-sede="cerro"] .pierna { animation-delay: -0.4s; }
+.nadador-svg .ola-2 { animation-delay: -0.4s; }
+.nadador-svg .ola-3 { animation-delay: -0.85s; }
 
-.nadador[data-sede="dean-funes"] .nadador-svg,
-.nadador[data-sede="dean-funes"] .brazo,
-.nadador[data-sede="dean-funes"] .pierna { animation-delay: -0.85s; }
+.nadador[data-sede="cerro"] .cabeza,
+.nadador[data-sede="cerro"] .brazo { animation-delay: -0.45s; }
 
-.nadador[data-sede="ruta-20"] .nadador-svg,
-.nadador[data-sede="ruta-20"] .brazo,
-.nadador[data-sede="ruta-20"] .pierna { animation-delay: -1.2s; }
+.nadador[data-sede="dean-funes"] .cabeza,
+.nadador[data-sede="dean-funes"] .brazo { animation-delay: -0.9s; }
+
+.nadador[data-sede="ruta-20"] .cabeza,
+.nadador[data-sede="ruta-20"] .brazo { animation-delay: -1.25s; }
 
 .llegada {
   position: absolute;
@@ -795,34 +765,19 @@ h2 {
   100% { background-position: -40% 0; }
 }
 
-@keyframes flotacion {
+@keyframes cabeceo {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(1.5px); }
+  50% { transform: translateY(2.5px); }
 }
 
 @keyframes brazada {
-  0%, 100% { transform: rotate(-8deg); }
-  50% { transform: rotate(9deg); }
+  0%, 100% { transform: rotate(16deg); }
+  50% { transform: rotate(-18deg); }
 }
 
-@keyframes brazada-atras {
-  0%, 100% { transform: rotate(8deg); }
-  50% { transform: rotate(-10deg); }
-}
-
-@keyframes patada {
-  0%, 100% { transform: rotate(-12deg); }
-  50% { transform: rotate(12deg); }
-}
-
-@keyframes burbuja {
-  0%, 100% { opacity: 0.28; transform: translate(0, 0); }
-  50% { opacity: 0.9; transform: translate(-3px, -1px); }
-}
-
-@keyframes estela {
-  0%, 100% { opacity: 0.28; }
-  50% { opacity: 0.75; }
+@keyframes oleaje {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-5px, 1.5px); }
 }
 
 @media (max-width: 360px) {
@@ -844,8 +799,8 @@ h2 {
 
   .nadador,
   .nadador-svg {
-    width: 154px;
-    height: 73px;
+    width: 124px;
+    height: 87px;
   }
 
   .carril:not(:last-child)::after {
