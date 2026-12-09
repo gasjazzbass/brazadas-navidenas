@@ -1,0 +1,875 @@
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url("../fuentes/fraunces-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Fraunces";
+  font-style: italic;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url("../fuentes/fraunces-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fuentes/sourcesans3-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fuentes/sourcesans3-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --ink: #122328;
+  --ink-soft: #2c474e;
+  --paper: #f3eee4;
+  --card: #fffdf8;
+  --line: #e3d7c6;
+  --pine: #1b4a42;
+  --pine-deep: #12352f;
+  --berry: #8d2d3c;
+  --gold-bright: #f0d48a;
+  --c-arguello: #0f6e78;
+  --c-cerro: #8d2d3c;
+  --c-dean: #1b4a42;
+  --c-ruta: #8a6414;
+  --shadow: 0 10px 28px rgba(18, 35, 40, 0.06);
+  --radius: 18px;
+  --ancho: min(1120px, calc(100% - 32px));
+  --sans: "Source Sans 3", Inter, "Liberation Sans", "Segoe UI", sans-serif;
+  --serif: "Fraunces", "Liberation Serif", Georgia, serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(900px 420px at 0% -10%, rgba(240, 212, 138, 0.38), transparent 55%),
+    radial-gradient(800px 380px at 100% 0%, rgba(14, 116, 128, 0.12), transparent 50%),
+    var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
+:focus-visible {
+  outline: 3px solid #0f6e78;
+  outline-offset: 3px;
+}
+
+::selection {
+  background: #f0d48a;
+  color: #1a2e33;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.saltar {
+  position: absolute;
+  left: 12px;
+  top: 8px;
+  transform: translateY(-160%);
+  background: var(--pine-deep);
+  color: #fffaf3;
+  padding: 8px 12px;
+  border-radius: 8px;
+  z-index: 5;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.saltar:focus {
+  transform: none;
+}
+
+.cinta {
+  height: 8px;
+  background: linear-gradient(90deg, #12352f 0 28%, #8d2d3c 28% 52%, #c4a15a 52% 74%, #0f6e78 74% 100%);
+}
+
+.aviso {
+  margin: 0;
+  text-align: center;
+  padding: 8px 14px;
+  font-weight: 700;
+}
+
+.aviso-ejemplo {
+  background: #f0d48a;
+  color: #3a2a08;
+  letter-spacing: 0.04em;
+}
+
+.aviso-error {
+  background: #f8e7c8;
+  color: #4a2e0c;
+}
+
+.encabezado,
+.estado,
+main,
+.pie {
+  width: var(--ancho);
+  margin-inline: auto;
+}
+
+.encabezado {
+  padding: 26px 0 0;
+  text-align: center;
+}
+
+.org {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pine);
+}
+
+.lugar {
+  margin: 2px 0 0;
+  color: var(--ink-soft);
+}
+
+h1,
+h2 {
+  font-family: var(--serif);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.15rem, 1.35rem + 3.4vw, 3.7rem);
+  line-height: 1.02;
+  margin: 10px 0;
+  font-optical-sizing: auto;
+}
+
+.navidenas {
+  font-style: italic;
+  font-weight: 560;
+  color: var(--berry);
+}
+
+.badge-anio {
+  display: inline-block;
+  font-family: var(--sans);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.38em;
+  letter-spacing: 0.08em;
+  vertical-align: 0.5em;
+  background: var(--pine-deep);
+  color: var(--gold-bright);
+  padding: 0.32em 0.6em 0.28em;
+  border-radius: 999px;
+  margin-left: 0.12em;
+}
+
+.bajada {
+  margin: 0 auto;
+  max-width: 36rem;
+}
+
+.sedes-linea {
+  margin: 8px 0 0;
+  font-weight: 700;
+  color: var(--pine-deep);
+}
+
+.luces {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 14px 0 2px;
+}
+
+.luces span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  animation: pulso 1.8s ease-in-out infinite;
+}
+
+.luces span:nth-child(4n + 1) { background: #e15b68; box-shadow: 0 0 8px #e15b68; }
+.luces span:nth-child(4n + 2) { background: #e2b657; box-shadow: 0 0 8px #e2b657; animation-delay: -0.3s; }
+.luces span:nth-child(4n + 3) { background: #2f8f78; box-shadow: 0 0 8px #2f8f78; animation-delay: -0.6s; }
+.luces span:nth-child(4n) { background: #fffaf3; box-shadow: 0 0 0 1px #d9cbb6, 0 0 8px #fff; animation-delay: -0.9s; }
+
+.selector-ayuda {
+  margin: 16px 0 8px;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.selector {
+  display: flex;
+  gap: 6px;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 5px;
+  background: #efe4d2;
+  border-radius: 999px;
+}
+
+.selector button {
+  flex: 1;
+  min-height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--pine-deep);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+html[data-vista="barras"] #tab-barras,
+html[data-vista="pileta"] #tab-pileta {
+  background: var(--pine-deep);
+  color: #fffaf3;
+}
+
+html[data-vista="barras"] #panel-pileta,
+html[data-vista="pileta"] #panel-barras {
+  display: none;
+}
+
+.ola {
+  display: block;
+  width: 100%;
+  height: 34px;
+  margin-top: 12px;
+}
+
+.estado {
+  text-align: center;
+  margin-top: 2px;
+  margin-bottom: 4px;
+}
+
+.actualizacion {
+  margin: 0;
+  font-weight: 700;
+}
+
+.consulta {
+  margin: 2px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.consulta:empty,
+.actualizacion:empty {
+  display: none;
+}
+
+.mensaje-largada {
+  margin: 12px auto 0;
+  max-width: 36rem;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #e7f2f0;
+  color: var(--pine-deep);
+  font-weight: 700;
+}
+
+main {
+  padding-bottom: 12px;
+}
+
+.resumen {
+  display: grid;
+  gap: 12px;
+}
+
+.tarjeta-total,
+.tarjeta-sede,
+.bloque,
+.tarjeta-dia {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.tarjeta-total {
+  padding: 18px 16px 20px;
+  text-align: center;
+  background:
+    linear-gradient(#c4a15a, #c4a15a) top / 100% 5px no-repeat,
+    linear-gradient(180deg, #fffdf8, #f7f0e3);
+}
+
+.kicker {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pine);
+}
+
+.cifra {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.28em;
+  margin: 6px 0 0;
+  font-family: var(--serif);
+  font-weight: 650;
+  font-size: clamp(3rem, 7vw, 5rem);
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  font-variant-numeric: tabular-nums;
+}
+
+.cifra .unidad,
+.cifra-sede .unidad {
+  font-family: var(--sans);
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.cifra .unidad {
+  font-size: 0.28em;
+  letter-spacing: 0.02em;
+}
+
+.subcifras {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 18px;
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.subcifras li {
+  font-size: 1.02rem;
+}
+
+.subnum {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.grilla-sedes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.tarjeta-sede {
+  padding: 14px 12px 16px;
+}
+
+.tarjeta-sede[data-sede="arguello"] { box-shadow: inset 0 4px 0 0 var(--c-arguello), var(--shadow); }
+.tarjeta-sede[data-sede="cerro"] { box-shadow: inset 0 4px 0 0 var(--c-cerro), var(--shadow); }
+.tarjeta-sede[data-sede="dean-funes"] { box-shadow: inset 0 4px 0 0 var(--c-dean), var(--shadow); }
+.tarjeta-sede[data-sede="ruta-20"] { box-shadow: inset 0 4px 0 0 var(--c-ruta), var(--shadow); }
+
+.nombre-sede {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.cifra-sede {
+  display: flex;
+  align-items: baseline;
+  gap: 0.28em;
+  margin: 8px 0 0;
+  font-family: var(--serif);
+  font-weight: 650;
+  font-size: clamp(1.55rem, 2.4vw, 2.15rem);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.cifra-sede .unidad {
+  font-size: 0.48em;
+}
+
+.detalle-sede {
+  margin: 8px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.bloque {
+  margin-top: 14px;
+  padding: 16px 14px 18px;
+}
+
+h2 {
+  font-size: clamp(1.45rem, 1.15rem + 1.1vw, 2rem);
+  line-height: 1.15;
+  margin: 0 0 4px;
+}
+
+.nota {
+  margin: 0 0 14px;
+  color: var(--ink-soft);
+  max-width: 65ch;
+}
+
+.barras,
+.carriles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.fila-barra {
+  margin: 0 0 12px;
+}
+
+.fila-barra:last-child {
+  margin-bottom: 0;
+}
+
+.fila-barra-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+
+.nombre-barra {
+  font-weight: 700;
+}
+
+.valor-barra {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.pista {
+  height: 12px;
+  border-radius: 999px;
+  background: #efe4d4;
+  overflow: hidden;
+}
+
+.barras-acumuladas .pista {
+  height: 16px;
+}
+
+.relleno {
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  transition: width 0.9s cubic-bezier(0.16, 0.84, 0.32, 1);
+}
+
+.relleno[data-sede="arguello"] { background: var(--c-arguello); }
+.relleno[data-sede="cerro"] { background: var(--c-cerro); }
+.relleno[data-sede="dean-funes"] { background: var(--c-dean); }
+.relleno[data-sede="ruta-20"] { background: var(--c-ruta); }
+
+.marca {
+  display: inline-block;
+  width: 0.72em;
+  height: 0.72em;
+  margin-right: 0.4em;
+  vertical-align: -0.05em;
+  background: currentColor;
+}
+
+.marca-arguello { background: var(--c-arguello); border-radius: 50%; }
+.marca-cerro { background: var(--c-cerro); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.marca-dean-funes { background: var(--c-dean); border-radius: 2px; }
+.marca-ruta-20 { background: var(--c-ruta); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+
+.grilla-dias {
+  display: grid;
+  gap: 12px;
+}
+
+.tarjeta-dia {
+  padding: 12px 12px 14px;
+  border-radius: 16px;
+}
+
+.dia-vacio {
+  background: #fbf7f1;
+}
+
+.dia-encabezado {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+
+.dia-titulo {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.dia-suma {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.dia-vacio .dia-suma {
+  color: var(--ink-soft);
+}
+
+.barras-dia .pista {
+  height: 8px;
+}
+
+.barras-dia .fila-barra {
+  margin-bottom: 8px;
+}
+
+.pileta-marco {
+  background: #143e46;
+  border-radius: 26px;
+  padding: 14px 12px 12px;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.08), 0 16px 36px rgba(10, 40, 48, 0.18);
+}
+
+.pileta-luces {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.foquito {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--bombilla, #f7f3ea);
+  box-shadow: 0 0 8px var(--bombilla, #f7f3ea);
+  animation: pulso 1.8s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.18s);
+}
+
+.foquito:nth-child(4n + 1) { --bombilla: #e15b68; }
+.foquito:nth-child(4n + 2) { --bombilla: #f0d48a; }
+.foquito:nth-child(4n + 3) { --bombilla: #7dcea0; }
+.foquito:nth-child(4n) { --bombilla: #f7f4ee; }
+
+.carriles {
+  padding: 10px 8px 12px;
+  background: #0c2f36;
+  border-radius: 18px;
+}
+
+.carril {
+  position: relative;
+  margin: 0 0 18px;
+}
+
+.carril:last-child {
+  margin-bottom: 0;
+}
+
+.carril:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: -13px;
+  height: 7px;
+  border-radius: 99px;
+  background: repeating-linear-gradient(90deg, #f7f3ea 0 10px, #b43346 10px 20px);
+}
+
+.carril-linea {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "nombre metros"
+    "pista pista";
+  gap: 6px 10px;
+  align-items: center;
+}
+
+.carril-nombre { grid-area: nombre; position: relative; }
+.carril-metros { grid-area: metros; }
+.carril-pista { grid-area: pista; }
+
+.carril-nombre,
+.carril-metros {
+  color: #f6f1e6;
+  font-weight: 700;
+}
+
+.carril-metros {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.carril[data-sede="arguello"] .marca { background: #9ee4ea; }
+.carril[data-sede="cerro"] .marca { background: #ffb3bd; }
+.carril[data-sede="dean-funes"] .marca { background: #b7ebda; }
+.carril[data-sede="ruta-20"] .marca { background: #ffe3a3; }
+
+.badge-lider {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.12em 0.5em;
+  border-radius: 999px;
+  background: var(--gold-bright);
+  color: #3a2a08;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  vertical-align: 0.12em;
+}
+
+.carril-pista {
+  position: relative;
+  height: 58px;
+  min-width: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, transparent 47%, rgba(255, 255, 255, 0.28) 47% 53%, transparent 53%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28), transparent 42%, rgba(0, 0, 0, 0.18)),
+    linear-gradient(90deg, #128b9b, #087484 78%);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.2);
+}
+
+.carril-pista::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 35%, rgba(255, 255, 255, 0.2) 48%, transparent 60%);
+  background-size: 220% 100%;
+  animation: brillo 5.5s linear infinite;
+  pointer-events: none;
+}
+
+.nadador {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 72px;
+  height: 34px;
+  z-index: 1;
+  transform: translate(0, -50%);
+  pointer-events: none;
+}
+
+.nadador-svg {
+  display: block;
+  width: 72px;
+  height: 34px;
+  filter: drop-shadow(0 1px 1px rgba(0, 20, 28, 0.35));
+  animation: flotacion 1.6s ease-in-out infinite;
+}
+
+.nadador[data-sede="arguello"] { color: #b7f3f6; }
+.nadador[data-sede="cerro"] { color: #ffd0d6; }
+.nadador[data-sede="dean-funes"] { color: #c9f3df; }
+.nadador[data-sede="ruta-20"] { color: #ffe3a3; }
+
+.nadador-svg .brazo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: braceo 1.35s ease-in-out infinite;
+}
+
+.nadador-svg .brazo-atras {
+  animation-delay: -0.67s;
+}
+
+.llegada {
+  position: absolute;
+  top: 7px;
+  bottom: 7px;
+  right: 5px;
+  width: 3px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(#f7f3ea 0 5px, #16343a 5px 10px);
+  z-index: 2;
+}
+
+.escala {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 10px 4px 0;
+  color: #d5ebe8;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pie {
+  margin-top: 22px;
+  margin-bottom: 28px;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.pie p {
+  margin: 0 0 4px;
+}
+
+@keyframes pulso {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+@keyframes brillo {
+  0% { background-position: 140% 0; }
+  100% { background-position: -40% 0; }
+}
+
+@keyframes flotacion {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(1px) rotate(2deg); }
+}
+
+@keyframes braceo {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(2px) rotate(8deg); }
+}
+
+@media (max-width: 360px) {
+  .grilla-sedes {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 720px) {
+  .carril-linea {
+    grid-template-columns: 10.5rem minmax(0, 1fr) auto;
+    grid-template-areas: "nombre pista metros";
+    gap: 0 12px;
+  }
+
+  .carril-pista {
+    height: 74px;
+  }
+
+  .nadador,
+  .nadador-svg {
+    width: 96px;
+    height: 44px;
+  }
+
+  .carril:not(:last-child)::after {
+    left: calc(10.5rem + 8px);
+    right: 6.5rem;
+  }
+
+  .escala {
+    padding: 0 6.6rem 0 11.3rem;
+  }
+}
+
+@media (min-width: 760px) {
+  .grilla-dias {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 900px) {
+  .tarjeta-total {
+    padding: 26px 28px 24px;
+  }
+
+  .bloque {
+    padding: 22px 22px 24px;
+  }
+}
+
+@media (min-width: 980px) {
+  .grilla-sedes {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 1080px) {
+  .grilla-dias {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .cinta,
+  .luces,
+  .ola,
+  .pileta-luces,
+  .selector,
+  .selector-ayuda {
+    display: none;
+  }
+
+  .bloque,
+  .tarjeta-total,
+  .tarjeta-sede,
+  .tarjeta-dia {
+    box-shadow: none;
+  }
+}

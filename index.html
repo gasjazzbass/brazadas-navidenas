@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es-AR" data-vista="barras">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+  <meta name="theme-color" content="#12352f">
+  <title>Brazadas Solidarias Navideñas 2026 · Fundación Bucor</title>
+  <meta name="description" content="Avance en metros nadados del lunes 14 al sábado 19 de diciembre de 2026 en Argüello, Cerro, Deán Funes y Ruta 20. Fundación Educativa y Deportiva Bucor, Córdoba.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script>
+    if (location.hash === "#pileta") document.documentElement.dataset.vista = "pileta";
+  </script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="cinta" aria-hidden="true"></div>
+  <noscript>
+    <p class="aviso aviso-error">Esta página necesita JavaScript para mostrar los metros.</p>
+  </noscript>
+  <p id="aviso-ejemplo" class="aviso aviso-ejemplo" hidden>Datos de ejemplo</p>
+  <p id="aviso-error" class="aviso aviso-error" hidden></p>
+
+  <header class="encabezado">
+    <p class="org">Fundación Educativa y Deportiva Bucor</p>
+    <p class="lugar">Córdoba, Argentina</p>
+    <h1>Brazadas Solidarias <span class="navidenas">Navideñas</span> <span class="badge-anio">2026</span></h1>
+    <p class="bajada">Cuatro sedes de natación suman metros del lunes 14 al sábado 19 de diciembre.</p>
+    <p class="sedes-linea">Argüello · Cerro · Deán Funes · Ruta 20</p>
+    <div class="luces" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <p class="selector-ayuda" id="ayuda-vista">Dos formas de ver el mismo avance</p>
+    <div class="selector" role="tablist" aria-labelledby="ayuda-vista">
+      <button type="button" role="tab" id="tab-barras" data-vista="barras" aria-controls="panel-barras" aria-selected="true">Barras</button>
+      <button type="button" role="tab" id="tab-pileta" data-vista="pileta" aria-controls="panel-pileta" aria-selected="false" tabindex="-1">Pileta</button>
+    </div>
+  </header>
+
+  <svg class="ola" viewBox="0 0 1200 48" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path fill="#e5f1f0" d="M0 22c90 18 170-18 260 0s170 18 260 0 170-18 260 0 170 18 260 0 160-16 160 0v26H0z"/>
+    <path fill="#d3e8e6" d="M0 32c90 12 170-12 260 0s170 12 260 0 170-12 260 0 170 12 260 0 160-10 160 0v16H0z"/>
+  </svg>
+
+  <div class="estado">
+    <p id="linea-actualizacion" class="actualizacion"></p>
+    <p id="linea-consulta" class="consulta"></p>
+    <p id="mensaje-largada" class="mensaje-largada" hidden>Arrancamos el lunes 14 de diciembre.</p>
+  </div>
+  <p id="anuncio" class="sr-only" aria-live="polite"></p>
+
+  <main id="contenido">
+    <section class="resumen" aria-labelledby="titulo-resumen">
+      <h2 id="titulo-resumen" class="sr-only">Resumen</h2>
+      <article id="tarjeta-total" class="tarjeta-total"></article>
+      <div id="grilla-sedes" class="grilla-sedes"></div>
+    </section>
+
+    <section id="panel-barras" role="tabpanel" aria-labelledby="tab-barras" tabindex="0">
+      <div class="bloque">
+        <h2>Metros acumulados</h2>
+        <p class="nota">Cada barra es el total nadado por esa sede desde el lunes 14 de diciembre.</p>
+        <ul id="barras-total" class="barras barras-acumuladas"></ul>
+      </div>
+      <div class="bloque">
+        <h2>Día por día</h2>
+        <p class="nota">Metros de cada jornada. Si el día todavía no tiene carga, queda vacío.</p>
+        <div id="dias-barras"></div>
+      </div>
+    </section>
+
+    <section id="panel-pileta" role="tabpanel" aria-labelledby="tab-pileta" tabindex="0">
+      <div class="bloque">
+        <h2>La pileta</h2>
+        <p id="nota-pileta" class="nota"></p>
+        <div id="pileta"></div>
+      </div>
+      <div class="bloque">
+        <h2>Día por día</h2>
+        <p class="nota">Los mismos metros, jornada por jornada.</p>
+        <div id="dias-pileta"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Fundación Educativa y Deportiva Bucor · Córdoba, Argentina</p>
+    <p>Brazadas Solidarias Navideñas 2026 · Argüello, Cerro, Deán Funes y Ruta 20</p>
+    <p>La página se actualiza sola cada 2 minutos.</p>
+  </footer>
+
+  <template id="tpl-nadador">
+    <svg class="nadador-svg" viewBox="0 0 96 44" aria-hidden="true" focusable="false">
+      <g fill="#ffffff">
+        <circle cx="7" cy="22" r="2.1" opacity=".8"/>
+        <circle cx="13" cy="15" r="1.5" opacity=".55"/>
+        <circle cx="12" cy="29" r="1.4" opacity=".45"/>
+      </g>
+      <path d="M30 17c-9-2-16 1-18 0" fill="none" stroke="#f7fbff" stroke-width="4" stroke-linecap="round"/>
+      <path d="M30 26c-8 3-14 8-12 10" fill="none" stroke="#f7fbff" stroke-width="4" stroke-linecap="round"/>
+      <path class="brazo brazo-atras" d="M40 31c-9 8-18 5-20-1" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+      <ellipse cx="48" cy="22" rx="15" ry="8" fill="#f7fbff" stroke="currentColor" stroke-width="2.5"/>
+      <path class="brazo brazo-adelante" d="M58 13c10-8 22-6 30 1" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="68" cy="20" r="8.2" fill="#f7fbff" stroke="currentColor" stroke-width="2.4"/>
+      <path d="M60.2 16.8c2.4-6.2 12.2-7 16.2-1.6" fill="currentColor"/>
+      <path d="M63.5 21.2h8.5" stroke="#143e46" stroke-width="1.7" stroke-linecap="round"/>
+    </svg>
+  </template>
+  <script src="js/app.js"></script>
+</body>
+</html>
