@@ -1,0 +1,16 @@
+Notas que no son una tabla
+
+Participantes,Sede,Ultima_actualizacion,Promedio_por_participante,Metros_acumulados
+52,Argüello,2026-12-16 18:00,"253,8","13.200"
+
+35,Cerro,2026-12-16 18:00,"267,1","9.350"
+40,"Dean Funes",16/12/2026 18:00,270,"10.800"
+33,Ruta 20,2026-12-16 18:00,"248,5","8.200"
+160,Total general,2026-12-16 18:00,"259,7","41.550"
+
+Metros_acumulado,Fecha,Metros_dia,Sede
+"4.350",2026-12-14,"4.350",Arguello
+2800,14/12/2026,,Cerro
+"7.950",2026-12-15,"4.200","Deán Funes"
+,2026-12-17,,Ruta 20
+9000,2026-12-20,"1.000",Cerro
