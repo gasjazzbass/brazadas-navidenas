@@ -5,8 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
-  <meta name="theme-color" content="#12352f">
+  <meta name="theme-color" content="#0E1E35">
   <title>Brazadas Solidarias Navideñas 2026 · Fundación Bucor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
   <meta name="description" content="Avance en metros nadados del lunes 14 al sábado 19 de diciembre de 2026 en Argüello, Cerro, Deán Funes y Ruta 20. Fundación Educativa y Deportiva Bucor, Córdoba.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/estilos.css">
@@ -24,9 +27,12 @@
   <p id="aviso-error" class="aviso aviso-error" hidden></p>
 
   <header class="encabezado">
+    <img class="logo logo-encabezado" src="marca/logo-bucor-claro.svg" width="721" height="251" alt="Fundación Educativa y Deportiva Bucor">
     <p class="org">Fundación Educativa y Deportiva Bucor</p>
     <p class="lugar">Córdoba, Argentina</p>
-    <h1>Brazadas Solidarias <span class="navidenas">Navideñas</span> <span class="badge-anio">2026</span></h1>
+    <h1>
+      <img class="titulo-img" src="marca/titulo.svg" width="1922" height="84" alt="Brazadas Solidarias Navideñas 2026">
+    </h1>
     <p class="bajada">Cuatro sedes de natación suman metros del lunes 14 al sábado 19 de diciembre.</p>
     <p class="sedes-linea">Argüello · Cerro · Deán Funes · Ruta 20</p>
     <div class="luces" aria-hidden="true">
@@ -40,8 +46,8 @@
   </header>
 
   <svg class="ola" viewBox="0 0 1200 48" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-    <path fill="#e5f1f0" d="M0 22c90 18 170-18 260 0s170 18 260 0 170-18 260 0 170 18 260 0 160-16 160 0v26H0z"/>
-    <path fill="#d3e8e6" d="M0 32c90 12 170-12 260 0s170 12 260 0 170-12 260 0 170 12 260 0 160-10 160 0v16H0z"/>
+    <path fill="#FAFAFA" d="M0 22c90 18 170-18 260 0s170 18 260 0 170-18 260 0 170 18 260 0 160-16 160 0v26H0z"/>
+    <path fill="#57BBFF" d="M0 32c90 12 170-12 260 0s170 12 260 0 170-12 260 0 170 12 260 0 160-10 160 0v16H0z"/>
   </svg>
 
   <div class="estado">
@@ -86,27 +92,14 @@
   </main>
 
   <footer class="pie">
+    <img class="logo logo-pie" src="marca/logo-bucor-color.svg" width="721" height="251" alt="Fundación Educativa y Deportiva Bucor">
     <p>Fundación Educativa y Deportiva Bucor · Córdoba, Argentina</p>
     <p>Brazadas Solidarias Navideñas 2026 · Argüello, Cerro, Deán Funes y Ruta 20</p>
     <p>La página se actualiza sola cada 2 minutos.</p>
   </footer>
 
   <template id="tpl-nadador">
-    <svg class="nadador-svg" viewBox="0 0 96 44" aria-hidden="true" focusable="false">
-      <g fill="#ffffff">
-        <circle cx="7" cy="22" r="2.1" opacity=".8"/>
-        <circle cx="13" cy="15" r="1.5" opacity=".55"/>
-        <circle cx="12" cy="29" r="1.4" opacity=".45"/>
-      </g>
-      <path d="M30 17c-9-2-16 1-18 0" fill="none" stroke="#f7fbff" stroke-width="4" stroke-linecap="round"/>
-      <path d="M30 26c-8 3-14 8-12 10" fill="none" stroke="#f7fbff" stroke-width="4" stroke-linecap="round"/>
-      <path class="brazo brazo-atras" d="M40 31c-9 8-18 5-20-1" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
-      <ellipse cx="48" cy="22" rx="15" ry="8" fill="#f7fbff" stroke="currentColor" stroke-width="2.5"/>
-      <path class="brazo brazo-adelante" d="M58 13c10-8 22-6 30 1" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
-      <circle cx="68" cy="20" r="8.2" fill="#f7fbff" stroke="currentColor" stroke-width="2.4"/>
-      <path d="M60.2 16.8c2.4-6.2 12.2-7 16.2-1.6" fill="currentColor"/>
-      <path d="M63.5 21.2h8.5" stroke="#143e46" stroke-width="1.7" stroke-linecap="round"/>
-    </svg>
+    <img class="nadador-emoji" src="img/nadador-noto.svg" alt="" width="128" height="128">
   </template>
   <script src="js/app.js"></script>
 </body>

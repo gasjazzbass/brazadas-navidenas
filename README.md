@@ -130,4 +130,6 @@ El archivo `.nojekyll` está para que GitHub Pages no pase el sitio por Jekyll.
 
 La página no tiene cuentas ni claves. El navegador lee el CSV público y lo dibuja. No manda esos datos a ningún otro lado.
 
-Las tipografías Fraunces y Source Sans 3 están en `fuentes/`, con licencia SIL Open Font License. El texto de la licencia está en `fuentes/OFL-fraunces.txt` y `fuentes/OFL-sourcesans3.txt`.
+Los textos usan Geist, cargada desde Google Fonts. El título es la imagen `marca/titulo.svg`.
+
+Emoji de nadador: Noto Emoji de Google, licencia Apache 2.0. El aviso está en `img/LICENCIA-noto-emoji.txt` y el texto completo en http://www.apache.org/licenses/LICENSE-2.0.
