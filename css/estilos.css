@@ -668,51 +668,19 @@ h2 {
   position: absolute;
   top: 50%;
   left: 0;
-  width: 96px;
-  height: 67px;
+  width: 52px;
+  height: 52px;
   z-index: 1;
   transform: translate(0, -50%);
   pointer-events: none;
 }
 
-.nadador-svg {
+.nadador-emoji {
   display: block;
-  width: 96px;
-  height: 67px;
+  width: 52px;
+  height: 52px;
+  transform: scaleX(-1);
 }
-
-.nadador[data-sede="arguello"] { color: var(--delft); }
-.nadador[data-sede="cerro"] { color: var(--orange); }
-.nadador[data-sede="dean-funes"] { color: var(--ultramarine); }
-.nadador[data-sede="ruta-20"] { color: var(--iris); }
-
-.nadador-svg .cabeza {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: cabeceo 1.6s ease-in-out infinite;
-}
-
-.nadador-svg .brazo {
-  transform-box: view-box;
-  transform-origin: 57.5% 60.7%;
-  animation: brazada 1.4s ease-in-out infinite;
-}
-
-.nadador-svg .ola-agua {
-  animation: oleaje 1.8s ease-in-out infinite;
-}
-
-.nadador-svg .ola-2 { animation-delay: -0.4s; }
-.nadador-svg .ola-3 { animation-delay: -0.85s; }
-
-.nadador[data-sede="cerro"] .cabeza,
-.nadador[data-sede="cerro"] .brazo { animation-delay: -0.45s; }
-
-.nadador[data-sede="dean-funes"] .cabeza,
-.nadador[data-sede="dean-funes"] .brazo { animation-delay: -0.9s; }
-
-.nadador[data-sede="ruta-20"] .cabeza,
-.nadador[data-sede="ruta-20"] .brazo { animation-delay: -1.25s; }
 
 .llegada {
   position: absolute;
@@ -765,21 +733,6 @@ h2 {
   100% { background-position: -40% 0; }
 }
 
-@keyframes cabeceo {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(2.5px); }
-}
-
-@keyframes brazada {
-  0%, 100% { transform: rotate(16deg); }
-  50% { transform: rotate(-18deg); }
-}
-
-@keyframes oleaje {
-  0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(-5px, 1.5px); }
-}
-
 @media (max-width: 360px) {
   .grilla-sedes {
     grid-template-columns: 1fr;
@@ -798,9 +751,9 @@ h2 {
   }
 
   .nadador,
-  .nadador-svg {
-    width: 124px;
-    height: 87px;
+  .nadador-emoji {
+    width: 56px;
+    height: 56px;
   }
 
   .carril:not(:last-child)::after {
