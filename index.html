@@ -5,8 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
-  <meta name="theme-color" content="#12352f">
+  <meta name="theme-color" content="#0E1E35">
   <title>Brazadas Solidarias Navideñas 2026 · Fundación Bucor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
   <meta name="description" content="Avance en metros nadados del lunes 14 al sábado 19 de diciembre de 2026 en Argüello, Cerro, Deán Funes y Ruta 20. Fundación Educativa y Deportiva Bucor, Córdoba.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/estilos.css">
@@ -24,9 +27,12 @@
   <p id="aviso-error" class="aviso aviso-error" hidden></p>
 
   <header class="encabezado">
+    <img class="logo logo-encabezado" src="marca/logo-bucor-claro.svg" width="721" height="251" alt="Fundación Educativa y Deportiva Bucor">
     <p class="org">Fundación Educativa y Deportiva Bucor</p>
     <p class="lugar">Córdoba, Argentina</p>
-    <h1>Brazadas Solidarias <span class="navidenas">Navideñas</span> <span class="badge-anio">2026</span></h1>
+    <h1>
+      <img class="titulo-img" src="marca/titulo.svg" width="1922" height="84" alt="Brazadas Solidarias Navideñas 2026">
+    </h1>
     <p class="bajada">Cuatro sedes de natación suman metros del lunes 14 al sábado 19 de diciembre.</p>
     <p class="sedes-linea">Argüello · Cerro · Deán Funes · Ruta 20</p>
     <div class="luces" aria-hidden="true">
@@ -40,8 +46,8 @@
   </header>
 
   <svg class="ola" viewBox="0 0 1200 48" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-    <path fill="#e5f1f0" d="M0 22c90 18 170-18 260 0s170 18 260 0 170-18 260 0 170 18 260 0 160-16 160 0v26H0z"/>
-    <path fill="#d3e8e6" d="M0 32c90 12 170-12 260 0s170 12 260 0 170-12 260 0 170 12 260 0 160-10 160 0v16H0z"/>
+    <path fill="#FAFAFA" d="M0 22c90 18 170-18 260 0s170 18 260 0 170-18 260 0 170 18 260 0 160-16 160 0v26H0z"/>
+    <path fill="#57BBFF" d="M0 32c90 12 170-12 260 0s170 12 260 0 170-12 260 0 170 12 260 0 160-10 160 0v16H0z"/>
   </svg>
 
   <div class="estado">
@@ -86,26 +92,61 @@
   </main>
 
   <footer class="pie">
+    <img class="logo logo-pie" src="marca/logo-bucor-color.svg" width="721" height="251" alt="Fundación Educativa y Deportiva Bucor">
     <p>Fundación Educativa y Deportiva Bucor · Córdoba, Argentina</p>
     <p>Brazadas Solidarias Navideñas 2026 · Argüello, Cerro, Deán Funes y Ruta 20</p>
     <p>La página se actualiza sola cada 2 minutos.</p>
   </footer>
 
   <template id="tpl-nadador">
-    <svg class="nadador-svg" viewBox="0 0 96 44" aria-hidden="true" focusable="false">
-      <g fill="#ffffff">
-        <circle cx="7" cy="22" r="2.1" opacity=".8"/>
-        <circle cx="13" cy="15" r="1.5" opacity=".55"/>
-        <circle cx="12" cy="29" r="1.4" opacity=".45"/>
+    <svg class="nadador-svg" viewBox="0 0 210 100" aria-hidden="true" focusable="false">
+      <g class="estela">
+        <path class="estela-linea" d="M26 52c-9 2-16-4-23 0" fill="none" stroke="#FAFAFA" stroke-width="2.1" stroke-linecap="round" opacity=".7"/>
+        <path class="estela-linea estela-linea-2" d="M30 40c-10-3-16 3-24-1" fill="none" stroke="#FAFAFA" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
+        <path class="estela-linea estela-linea-3" d="M28 66c-9 4-15-1-22 3" fill="none" stroke="#FAFAFA" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
+        <circle class="burbuja" cx="18" cy="46" r="2.4" fill="#FAFAFA" opacity=".8"/>
+        <circle class="burbuja burbuja-2" cx="9" cy="58" r="1.6" fill="#FAFAFA" opacity=".55"/>
+        <circle class="burbuja burbuja-3" cx="20" cy="34" r="1.45" fill="#FAFAFA" opacity=".5"/>
+        <circle class="burbuja burbuja-4" cx="7" cy="42" r="1.05" fill="#FAFAFA" opacity=".4"/>
+        <circle class="burbuja burbuja-5" cx="14" cy="70" r="2" fill="#FAFAFA" opacity=".45"/>
       </g>
-      <path d="M30 17c-9-2-16 1-18 0" fill="none" stroke="#f7fbff" stroke-width="4" stroke-linecap="round"/>
-      <path d="M30 26c-8 3-14 8-12 10" fill="none" stroke="#f7fbff" stroke-width="4" stroke-linecap="round"/>
-      <path class="brazo brazo-atras" d="M40 31c-9 8-18 5-20-1" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
-      <ellipse cx="48" cy="22" rx="15" ry="8" fill="#f7fbff" stroke="currentColor" stroke-width="2.5"/>
-      <path class="brazo brazo-adelante" d="M58 13c10-8 22-6 30 1" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
-      <circle cx="68" cy="20" r="8.2" fill="#f7fbff" stroke="currentColor" stroke-width="2.4"/>
-      <path d="M60.2 16.8c2.4-6.2 12.2-7 16.2-1.6" fill="currentColor"/>
-      <path d="M63.5 21.2h8.5" stroke="#143e46" stroke-width="1.7" stroke-linecap="round"/>
+      <g class="pierna pierna-abajo">
+        <path d="M74 56 C58 64, 44 74, 34 80" fill="none" stroke="#0E1E35" stroke-width="9" stroke-linecap="round"/>
+        <path d="M74 56 C58 64, 44 74, 34 80" fill="none" stroke="#FAFAFA" stroke-width="5.6" stroke-linecap="round"/>
+        <ellipse cx="28" cy="83" rx="8.2" ry="2.8" fill="#FAFAFA" stroke="#0E1E35" stroke-width="1.55" transform="rotate(26 28 83)"/>
+      </g>
+      <g class="pierna pierna-arriba">
+        <path d="M74 46 C58 38, 44 30, 34 24" fill="none" stroke="#0E1E35" stroke-width="9" stroke-linecap="round"/>
+        <path d="M74 46 C58 38, 44 30, 34 24" fill="none" stroke="#FAFAFA" stroke-width="5.6" stroke-linecap="round"/>
+        <ellipse cx="28" cy="21" rx="8.2" ry="2.8" fill="#FAFAFA" stroke="#0E1E35" stroke-width="1.55" transform="rotate(-28 28 21)"/>
+      </g>
+      <g class="brazo brazo-atras">
+        <path d="M122 38 C112 22, 102 13, 92 14 C84 15, 78 22, 80 28" fill="none" stroke="#0E1E35" stroke-width="8.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M122 38 C112 22, 102 13, 92 14 C84 15, 78 22, 80 28" fill="none" stroke="#FAFAFA" stroke-width="5.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="82" cy="30" rx="5.4" ry="3.1" fill="#FAFAFA" stroke="#0E1E35" stroke-width="1.5" transform="rotate(62 82 30)"/>
+      </g>
+      <path class="torso" fill="#FAFAFA" stroke="#0E1E35" stroke-width="1.85" stroke-linejoin="round"
+        d="M138 44 C130 32, 114 30, 98 33 C82 36, 70 41, 64 47 C60 53, 64 62, 76 63 C92 65, 112 60, 128 53 C136 49, 142 46, 138 44Z"/>
+      <path class="malla" fill="currentColor" stroke="#0E1E35" stroke-width="1.45" stroke-linejoin="round"
+        d="M68 47 C64 53, 68 63, 80 64 C92 65, 98 58, 94 51 C88 55, 76 54, 68 47Z"/>
+      <g class="brazo brazo-adelante">
+        <path d="M126 50 C148 52, 168 46, 186 48" fill="none" stroke="#0E1E35" stroke-width="9" stroke-linecap="round"/>
+        <path d="M126 50 C148 52, 168 46, 186 48" fill="none" stroke="#FAFAFA" stroke-width="5.6" stroke-linecap="round"/>
+        <ellipse cx="188" cy="47.5" rx="6.6" ry="3.5" fill="#FAFAFA" stroke="#0E1E35" stroke-width="1.55" transform="rotate(-8 188 47.5)"/>
+        <ellipse cx="184" cy="43.2" rx="2.5" ry="1.55" fill="#FAFAFA" stroke="#0E1E35" stroke-width="1.2" transform="rotate(-46 184 43.2)"/>
+        <circle cx="176" cy="54" r="1.3" fill="#FAFAFA" opacity=".75"/>
+        <circle cx="170" cy="57" r="0.9" fill="#FAFAFA" opacity=".5"/>
+      </g>
+      <g class="cabeza">
+        <circle cx="152" cy="30" r="13.2" fill="currentColor"/>
+        <path d="M152 18.2 A12.2 12.2 0 0 1 152 42.2 Z" fill="#FAFAFA"/>
+        <circle cx="152" cy="30" r="13.2" fill="none" stroke="#0E1E35" stroke-width="1.85"/>
+        <path d="M142 22c5-4 12-5 17-2" fill="none" stroke="#FAFAFA" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>
+        <path d="M146 30.5h12" stroke="#0E1E35" stroke-width="1.7" stroke-linecap="round"/>
+        <ellipse cx="159" cy="30.2" rx="3.5" ry="2.5" fill="#0E1E35"/>
+        <ellipse cx="158.1" cy="29.4" rx="1.15" ry="0.7" fill="#E1F4FF" opacity=".9"/>
+        <path d="M164.2 33.2c1.5.15 2.3 1.15 2.1 2.2" fill="none" stroke="#0E1E35" stroke-width="1.25" stroke-linecap="round"/>
+      </g>
     </svg>
   </template>
   <script src="js/app.js"></script>
