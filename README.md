@@ -88,14 +88,10 @@ Por eso se publica la pestaña entera, una sola vez, y hay una sola constante pa
 En el mismo archivo:
 
 ```javascript
-const META_METROS = null;
+const META = 150000;
 ```
 
-Con `null`, cada nadador se mide contra la sede que va primera. Si más adelante definen una meta en metros, cambiala por el número, sin comillas:
-
-```javascript
-const META_METROS = 20000;
-```
+Cada nadador avanza según `metros / META`. La llegada es esa meta. Si una sede la pasa, el nadador se queda en la llegada. Para cambiar la meta, reemplazá el número.
 
 ## Las dos vistas
 
@@ -104,7 +100,7 @@ Arriba hay un selector: **Barras** y **Pileta**. Las dos muestran el total gener
 - **Barras:** metros acumulados, animados cuando llegan datos nuevos, y el detalle de cada día.
 - **Pileta:** una pileta vista desde arriba, con un carril por sede. El nadador avanza según los metros de su sede. Debajo está el mismo detalle día por día.
 
-También se puede abrir una vista directo, con `#barras` o `#pileta` al final de la dirección.
+La página abre en Pileta. También se puede abrir una vista directo, con `#barras` o `#pileta` al final de la dirección.
 
 ## Cómo se actualiza
 

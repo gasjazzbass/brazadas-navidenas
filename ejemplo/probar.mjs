@@ -44,7 +44,7 @@ test('la página lee el CSV público y no una clave', () => {
     api.CSV_URL,
     'https://docs.google.com/spreadsheets/d/e/2PACX-1vSygG7g9wElRQiVBMa8GdCB8EJOdTl5j8Bsb69cTkGcV8bo1GvRBAWbKGLGHfSBBrnO_4i3QmA9xrea/pub?gid=1086998956&single=true&output=csv',
   );
-  assert.equal(api.META_METROS, null);
+  assert.equal(api.META, 150000);
   assert.equal(api.REFRESH_MS, 120000);
 });
 

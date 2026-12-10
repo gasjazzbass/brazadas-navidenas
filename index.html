@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es-AR" data-vista="barras">
+<html lang="es-AR" data-vista="pileta">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,7 +14,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/estilos.css">
   <script>
-    if (location.hash === "#pileta") document.documentElement.dataset.vista = "pileta";
+    if (location.hash === "#barras") document.documentElement.dataset.vista = "barras";
   </script>
 </head>
 <body>
@@ -28,40 +28,26 @@
 
   <header class="encabezado">
     <img class="logo logo-encabezado" src="marca/logo-bucor-claro.svg" width="721" height="251" alt="Fundación Educativa y Deportiva Bucor">
-    <p class="org">Fundación Educativa y Deportiva Bucor</p>
-    <p class="lugar">Córdoba, Argentina</p>
+    <p class="org-linea"><span class="org">Fundación Educativa y Deportiva Bucor</span> <span class="lugar">Córdoba, Argentina</span></p>
     <h1>
       <img class="titulo-img" src="marca/titulo.svg" width="1922" height="84" alt="Brazadas Solidarias Navideñas 2026">
     </h1>
     <p class="bajada">Cuatro sedes de natación suman metros del lunes 14 al sábado 19 de diciembre.</p>
     <p class="sedes-linea">Argüello · Cerro · Deán Funes · Ruta 20</p>
-    <div class="luces" aria-hidden="true">
-      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-    </div>
     <p class="selector-ayuda" id="ayuda-vista">Dos formas de ver el mismo avance</p>
     <div class="selector" role="tablist" aria-labelledby="ayuda-vista">
-      <button type="button" role="tab" id="tab-barras" data-vista="barras" aria-controls="panel-barras" aria-selected="true">Barras</button>
-      <button type="button" role="tab" id="tab-pileta" data-vista="pileta" aria-controls="panel-pileta" aria-selected="false" tabindex="-1">Pileta</button>
+      <button type="button" role="tab" id="tab-barras" data-vista="barras" aria-controls="panel-barras" aria-selected="false" tabindex="-1">Barras</button>
+      <button type="button" role="tab" id="tab-pileta" data-vista="pileta" aria-controls="panel-pileta" aria-selected="true">Pileta</button>
     </div>
   </header>
 
-  <svg class="ola" viewBox="0 0 1200 48" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-    <path fill="#FAFAFA" d="M0 22c90 18 170-18 260 0s170 18 260 0 170-18 260 0 170 18 260 0 160-16 160 0v26H0z"/>
-    <path fill="#57BBFF" d="M0 32c90 12 170-12 260 0s170 12 260 0 170-12 260 0 170 12 260 0 160-10 160 0v16H0z"/>
-  </svg>
-
-  <div class="estado">
-    <p id="linea-actualizacion" class="actualizacion"></p>
-    <p id="linea-consulta" class="consulta"></p>
-    <p id="mensaje-largada" class="mensaje-largada" hidden>Arrancamos el lunes 14 de diciembre.</p>
-  </div>
-  <p id="anuncio" class="sr-only" aria-live="polite"></p>
-
   <main id="contenido">
-    <section class="resumen" aria-labelledby="titulo-resumen">
-      <h2 id="titulo-resumen" class="sr-only">Resumen</h2>
-      <article id="tarjeta-total" class="tarjeta-total"></article>
-      <div id="grilla-sedes" class="grilla-sedes"></div>
+    <section id="panel-pileta" role="tabpanel" aria-labelledby="tab-pileta" tabindex="0">
+      <div class="bloque bloque-pileta">
+        <h2>La pileta</h2>
+        <p id="nota-pileta" class="nota"></p>
+        <div id="pileta"></div>
+      </div>
     </section>
 
     <section id="panel-barras" role="tabpanel" aria-labelledby="tab-barras" tabindex="0">
@@ -70,26 +56,42 @@
         <p class="nota">Cada barra es el total nadado por esa sede desde el lunes 14 de diciembre.</p>
         <ul id="barras-total" class="barras barras-acumuladas"></ul>
       </div>
-      <div class="bloque">
-        <h2>Día por día</h2>
-        <p class="nota">Metros de cada jornada. Si el día todavía no tiene carga, queda vacío.</p>
-        <div id="dias-barras"></div>
-      </div>
     </section>
 
-    <section id="panel-pileta" role="tabpanel" aria-labelledby="tab-pileta" tabindex="0">
-      <div class="bloque">
-        <h2>La pileta</h2>
-        <p id="nota-pileta" class="nota"></p>
-        <div id="pileta"></div>
-      </div>
-      <div class="bloque">
-        <h2>Día por día</h2>
-        <p class="nota">Los mismos metros, jornada por jornada.</p>
-        <div id="dias-pileta"></div>
-      </div>
+    <div class="estado">
+      <p id="linea-actualizacion" class="actualizacion"></p>
+      <p id="linea-consulta" class="consulta"></p>
+      <p id="mensaje-largada" class="mensaje-largada" hidden>Arrancamos el lunes 14 de diciembre.</p>
+    </div>
+    <p id="anuncio" class="sr-only" aria-live="polite"></p>
+
+    <section class="resumen" aria-labelledby="titulo-resumen">
+      <h2 id="titulo-resumen" class="sr-only">Resumen</h2>
+      <article id="tarjeta-total" class="tarjeta-total"></article>
+      <div id="grilla-sedes" class="grilla-sedes"></div>
+    </section>
+
+    <section id="bloque-dias-pileta" class="bloque">
+      <h2>Día por día</h2>
+      <p class="nota">Los mismos metros, jornada por jornada.</p>
+      <div id="dias-pileta"></div>
+    </section>
+
+    <section id="bloque-dias-barras" class="bloque">
+      <h2>Día por día</h2>
+      <p class="nota">Metros de cada jornada. Si el día todavía no tiene carga, queda vacío.</p>
+      <div id="dias-barras"></div>
     </section>
   </main>
+
+  <div class="luces" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <svg class="ola" viewBox="0 0 1200 48" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path fill="#FAFAFA" d="M0 22c90 18 170-18 260 0s170 18 260 0 170-18 260 0 170 18 260 0 160-16 160 0v26H0z"/>
+    <path fill="#57BBFF" d="M0 32c90 12 170-12 260 0s170 12 260 0 170-12 260 0 170 12 260 0 160-10 160 0v16H0z"/>
+  </svg>
 
   <footer class="pie">
     <img class="logo logo-pie" src="marca/logo-bucor-color.svg" width="721" height="251" alt="Fundación Educativa y Deportiva Bucor">
