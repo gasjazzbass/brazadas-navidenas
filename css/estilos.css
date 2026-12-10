@@ -175,15 +175,8 @@ h1 {
   margin-inline: auto;
 }
 
-.bajada {
-  margin: 0 auto;
-  max-width: 36rem;
-  font-size: 0.92rem;
-  line-height: 1.25;
-}
-
 .sedes-linea {
-  margin: 2px 0 0;
+  margin: 4px 0 0;
   font-size: 0.9rem;
   font-weight: 700;
   color: var(--oxford);
@@ -209,17 +202,11 @@ h1 {
 .luces span:nth-child(4n + 3) { background: var(--coral); box-shadow: 0 0 8px var(--coral); animation-delay: -0.6s; }
 .luces span:nth-child(4n) { background: var(--cornflower); box-shadow: 0 0 8px var(--cornflower); animation-delay: -0.9s; }
 
-.selector-ayuda {
-  margin: 6px 0 4px;
-  color: var(--ink-soft);
-  font-size: 0.85rem;
-}
-
 .selector {
   display: flex;
   gap: 6px;
   max-width: 420px;
-  margin: 0 auto;
+  margin: 8px auto 0;
   padding: 5px;
   background: var(--alice);
   border-radius: 999px;
@@ -761,18 +748,6 @@ h2 {
 }
 
 @media (max-width: 480px) {
-  .selector-ayuda {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-  }
-
   .pileta-luces {
     display: none;
   }
@@ -884,8 +859,7 @@ h2 {
   .luces,
   .ola,
   .pileta-luces,
-  .selector,
-  .selector-ayuda {
+  .selector {
     display: none;
   }
 
