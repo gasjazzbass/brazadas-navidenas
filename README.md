@@ -83,15 +83,15 @@ Esta página no mira el número de fila. Busca la fila cuyo encabezado dice `Sed
 
 Por eso se publica la pestaña entera, una sola vez, y hay una sola constante para pegar.
 
-## La meta de la pileta
+## La escala de la pileta
 
 En el mismo archivo:
 
 ```javascript
-const META = 150000;
+const ESCALA_METROS = 150000;
 ```
 
-Cada nadador avanza según `metros / META`. La llegada es esa meta. Si una sede la pasa, el nadador se queda en la llegada. Para cambiar la meta, reemplazá el número.
+Sirve solo para ubicar a los nadadores en el carril: avanzan según `metros / ESCALA_METROS` y no pasan del final. No es un objetivo del evento. Para cambiar la escala, reemplazá el número.
 
 ## Las dos vistas
 

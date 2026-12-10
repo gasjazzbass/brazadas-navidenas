@@ -11,11 +11,11 @@
 
    Los números de muestra se ven solo con ?demo=1.
 
-   META: meta fija de la pileta, en metros. El nadador avanza
-   metros / META y no pasa de la llegada.
+   ESCALA_METROS: solo para dibujar el carril. El nadador avanza
+   metros / ESCALA_METROS y no pasa del final. No es un objetivo.
    ============================================================ */
 const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSygG7g9wElRQiVBMa8GdCB8EJOdTl5j8Bsb69cTkGcV8bo1GvRBAWbKGLGHfSBBrnO_4i3QmA9xrea/pub?gid=1086998956&single=true&output=csv";
-const META = 150000;
+const ESCALA_METROS = 150000;
 const REFRESH_MS = 2 * 60 * 1000;
 const ZONA_CORDOBA = 'America/Argentina/Cordoba';
 
@@ -566,8 +566,8 @@ function firmar(modelo) {
 }
 
 function referenciaPileta(modelo) {
-  if (typeof META === 'number' && META > 0) {
-    return { tipo: 'meta', metros: META };
+  if (typeof ESCALA_METROS === 'number' && ESCALA_METROS > 0) {
+    return { tipo: 'escala', metros: ESCALA_METROS };
   }
   const maximo = Math.max(0, ...modelo.sedes.map((s) => s.metros || 0));
   return { tipo: 'lider', metros: maximo };
@@ -575,19 +575,13 @@ function referenciaPileta(modelo) {
 
 function textoPileta(ref) {
   const base = 'Vista desde arriba, un carril por sede.';
-  if (ref.tipo === 'meta') {
-    return `La llegada es la meta de ${formatearMetros(ref.metros)} m.`;
-  }
   if (!ref.metros) {
     return `${base} Los nadadores esperan en la largada.`;
   }
-  return `${base} Cada nadador avanza según los metros acumulados de su sede, en relación con la sede que va primera.`;
-}
-
-function etiquetaFin(ref) {
-  if (ref.tipo === 'meta') return `Meta ${formatearMetros(ref.metros)} m`;
-  if (!ref.metros) return 'En la largada';
-  return `Primera: ${formatearMetros(ref.metros)} m`;
+  if (ref.tipo === 'lider') {
+    return `${base} Cada nadador avanza según los metros acumulados de su sede, en relación con la sede que va primera.`;
+  }
+  return base;
 }
 
 function maximoDiario(modelo, hoy) {
@@ -853,14 +847,8 @@ function pintarPileta(modelo) {
     const nombre = el('span', 'carril-nombre');
     nombre.append(marca(sede.id), document.createTextNode(sede.nombre));
     const pct = !ref.metros || sede.metros == null ? 0 : Math.max(0, Math.min(1, sede.metros / ref.metros));
-    if (ref.metros && sede.metros != null) {
-      const extra = el('span', 'sr-only', `, ${Math.round(pct * 100)}% de la referencia`);
-      nombre.append(extra);
-    }
     if (ref.tipo === 'lider' && ref.metros > 0 && sede.metros === ref.metros) {
       nombre.append(el('span', 'badge-lider', 'Va primera'));
-    } else if (ref.tipo === 'meta' && sede.metros != null && sede.metros >= ref.metros) {
-      nombre.append(el('span', 'badge-lider', 'Llegó'));
     }
 
     const metros = el('span', 'carril-metros', sede.metros == null ? 'Sin datos' : `${formatearMetros(sede.metros)} m`);
@@ -876,10 +864,7 @@ function pintarPileta(modelo) {
     carriles.append(item);
   });
 
-  const escala = el('div', 'escala');
-  escala.setAttribute('aria-hidden', 'true');
-  escala.append(el('span', '', '0 m'), el('span', '', etiquetaFin(ref)));
-  marco.append(luces, carriles, escala);
+  marco.append(luces, carriles);
   root.append(marco);
 
   if (document.documentElement.dataset.vista === 'pileta') {
@@ -1068,7 +1053,7 @@ function iniciar() {
 
 globalThis.Brazadas = {
   CSV_URL,
-  META,
+  ESCALA_METROS,
   REFRESH_MS,
   aplicar,
   CSV_EJEMPLO,
