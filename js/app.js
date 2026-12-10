@@ -573,15 +573,8 @@ function referenciaPileta(modelo) {
   return { tipo: 'lider', metros: maximo };
 }
 
-function textoPileta(ref) {
-  const base = 'Vista desde arriba, un carril por sede.';
-  if (!ref.metros) {
-    return `${base} Los nadadores esperan en la largada.`;
-  }
-  if (ref.tipo === 'lider') {
-    return `${base} Cada nadador avanza según los metros acumulados de su sede, en relación con la sede que va primera.`;
-  }
-  return base;
+function textoPileta() {
+  return 'Metros acumulados por sede';
 }
 
 function maximoDiario(modelo, hoy) {
@@ -824,7 +817,7 @@ function animarRellenos(raiz) {
 function pintarPileta(modelo) {
   const root = document.getElementById('pileta');
   const ref = referenciaPileta(modelo);
-  setTexto('nota-pileta', textoPileta(ref));
+  setTexto('nota-pileta', textoPileta());
   root.replaceChildren();
 
   const marco = el('div', 'pileta-marco');
