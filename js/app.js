@@ -11,12 +11,11 @@
 
    Los números de muestra se ven solo con ?demo=1.
 
-   META_METROS: meta opcional, en metros, para la pileta.
-   null compara contra la sede que va primera.
-   Ejemplo: const META_METROS = 20000;
+   META: meta fija de la pileta, en metros. El nadador avanza
+   metros / META y no pasa de la llegada.
    ============================================================ */
 const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSygG7g9wElRQiVBMa8GdCB8EJOdTl5j8Bsb69cTkGcV8bo1GvRBAWbKGLGHfSBBrnO_4i3QmA9xrea/pub?gid=1086998956&single=true&output=csv";
-const META_METROS = null;
+const META = 150000;
 const REFRESH_MS = 2 * 60 * 1000;
 const ZONA_CORDOBA = 'America/Argentina/Cordoba';
 
@@ -567,8 +566,8 @@ function firmar(modelo) {
 }
 
 function referenciaPileta(modelo) {
-  if (typeof META_METROS === 'number' && META_METROS > 0) {
-    return { tipo: 'meta', metros: META_METROS };
+  if (typeof META === 'number' && META > 0) {
+    return { tipo: 'meta', metros: META };
   }
   const maximo = Math.max(0, ...modelo.sedes.map((s) => s.metros || 0));
   return { tipo: 'lider', metros: maximo };
@@ -577,7 +576,7 @@ function referenciaPileta(modelo) {
 function textoPileta(ref) {
   const base = 'Vista desde arriba, un carril por sede.';
   if (ref.tipo === 'meta') {
-    return `${base} Cada nadador avanza según los metros acumulados de su sede, en relación con la meta de ${formatearMetros(ref.metros)} m.`;
+    return `La llegada es la meta de ${formatearMetros(ref.metros)} m.`;
   }
   if (!ref.metros) {
     return `${base} Los nadadores esperan en la largada.`;
@@ -1029,13 +1028,13 @@ function iniciar() {
   });
   configurarTeclado();
   window.addEventListener('hashchange', () => {
-    aplicarVista(location.hash === '#pileta' ? 'pileta' : 'barras', { hash: false, animar: true });
+    aplicarVista(location.hash === '#barras' ? 'barras' : 'pileta', { hash: false, animar: true });
   });
   window.addEventListener('resize', () => {
     if (document.documentElement.dataset.vista === 'pileta') posicionarNadadores(false);
   });
 
-  const inicial = location.hash === '#pileta' ? 'pileta' : 'barras';
+  const inicial = location.hash === '#barras' ? 'barras' : 'pileta';
   aplicarVista(inicial, { hash: false, animar: false });
 
   if (esDemo()) {
@@ -1069,8 +1068,9 @@ function iniciar() {
 
 globalThis.Brazadas = {
   CSV_URL,
-  META_METROS,
+  META,
   REFRESH_MS,
+  aplicar,
   CSV_EJEMPLO,
   interpretar,
   parsearCsv,

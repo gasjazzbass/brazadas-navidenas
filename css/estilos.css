@@ -112,7 +112,6 @@ body {
 }
 
 .encabezado,
-.estado,
 main,
 .pie {
   width: var(--ancho);
@@ -120,32 +119,39 @@ main,
 }
 
 .encabezado {
-  padding: 26px 0 0;
+  padding: 6px 0 0;
   text-align: center;
 }
 
 .logo {
   display: block;
   width: auto;
-  height: 52px;
+  height: 32px;
 }
 
 .logo-encabezado {
-  margin: 0 auto 12px;
+  margin: 0 auto 2px;
+}
+
+.org-linea {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.2;
 }
 
 .org {
-  margin: 0;
-  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--delft);
 }
 
 .lugar {
-  margin: 2px 0 0;
   color: var(--ink-soft);
+}
+
+.lugar::before {
+  content: " · ";
 }
 
 h1,
@@ -157,25 +163,21 @@ h2 {
 }
 
 h1 {
-  margin: 8px 0 4px;
+  margin: 4px 0 2px;
   line-height: 1;
 }
 
 .titulo-img {
   display: block;
   width: 100%;
-  max-width: 980px;
+  max-width: 720px;
   height: auto;
   margin-inline: auto;
 }
 
-.bajada {
-  margin: 0 auto;
-  max-width: 36rem;
-}
-
 .sedes-linea {
-  margin: 8px 0 0;
+  margin: 4px 0 0;
+  font-size: 0.9rem;
   font-weight: 700;
   color: var(--oxford);
 }
@@ -183,8 +185,9 @@ h1 {
 .luces {
   display: flex;
   justify-content: center;
-  gap: 12px;
-  margin: 14px 0 2px;
+  gap: 8px;
+  width: var(--ancho);
+  margin: 10px auto 0;
 }
 
 .luces span {
@@ -199,17 +202,11 @@ h1 {
 .luces span:nth-child(4n + 3) { background: var(--coral); box-shadow: 0 0 8px var(--coral); animation-delay: -0.6s; }
 .luces span:nth-child(4n) { background: var(--cornflower); box-shadow: 0 0 8px var(--cornflower); animation-delay: -0.9s; }
 
-.selector-ayuda {
-  margin: 16px 0 8px;
-  color: var(--ink-soft);
-  font-size: 0.95rem;
-}
-
 .selector {
   display: flex;
   gap: 6px;
   max-width: 420px;
-  margin: 0 auto;
+  margin: 8px auto 0;
   padding: 5px;
   background: var(--alice);
   border-radius: 999px;
@@ -217,7 +214,7 @@ h1 {
 
 .selector button {
   flex: 1;
-  min-height: 44px;
+  min-height: 40px;
   border: 0;
   border-radius: 999px;
   background: transparent;
@@ -234,20 +231,22 @@ html[data-vista="pileta"] #tab-pileta {
 }
 
 html[data-vista="barras"] #panel-pileta,
-html[data-vista="pileta"] #panel-barras {
+html[data-vista="barras"] #bloque-dias-pileta,
+html[data-vista="pileta"] #panel-barras,
+html[data-vista="pileta"] #bloque-dias-barras {
   display: none;
 }
 
 .ola {
   display: block;
   width: 100%;
-  height: 34px;
-  margin-top: 12px;
+  height: 18px;
+  margin-top: 8px;
 }
 
 .estado {
   text-align: center;
-  margin-top: 2px;
+  margin-top: 10px;
   margin-bottom: 4px;
 }
 
@@ -408,6 +407,21 @@ main {
   padding: 16px 14px 18px;
 }
 
+.bloque-pileta {
+  margin-top: 8px;
+  padding: 10px 10px 12px;
+}
+
+.bloque-pileta h2 {
+  font-size: 1.25rem;
+  margin-bottom: 2px;
+}
+
+.bloque-pileta .nota {
+  margin-bottom: 8px;
+  font-size: 0.92rem;
+}
+
 h2 {
   font-size: clamp(1.45rem, 1.15rem + 1.1vw, 2rem);
   line-height: 1.15;
@@ -541,8 +555,8 @@ h2 {
 
 .pileta-marco {
   background: var(--oxford);
-  border-radius: 26px;
-  padding: 14px 12px 12px;
+  border-radius: 18px;
+  padding: 8px 8px 8px;
   box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.08), 0 16px 36px rgba(14, 30, 53, 0.22);
 }
 
@@ -550,13 +564,13 @@ h2 {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 12px;
+  gap: 6px;
+  margin-bottom: 6px;
 }
 
 .foquito {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: var(--bombilla, var(--seasalt));
   box-shadow: 0 0 8px var(--bombilla, var(--seasalt));
@@ -570,14 +584,14 @@ h2 {
 .foquito:nth-child(4n) { --bombilla: var(--seasalt); }
 
 .carriles {
-  padding: 10px 8px 12px;
+  padding: 6px 6px 8px;
   background: var(--delft);
-  border-radius: 18px;
+  border-radius: 14px;
 }
 
 .carril {
   position: relative;
-  margin: 0 0 18px;
+  margin: 0 0 10px;
 }
 
 .carril:last-child {
@@ -589,8 +603,8 @@ h2 {
   position: absolute;
   left: 8px;
   right: 8px;
-  bottom: -13px;
-  height: 7px;
+  bottom: -7px;
+  height: 4px;
   border-radius: 99px;
   background: repeating-linear-gradient(90deg, var(--seasalt) 0 10px, var(--orange) 10px 20px);
 }
@@ -643,7 +657,7 @@ h2 {
 
 .carril-pista {
   position: relative;
-  height: 70px;
+  height: 56px;
   min-width: 0;
   border-radius: 999px;
   overflow: hidden;
@@ -733,6 +747,39 @@ h2 {
   100% { background-position: -40% 0; }
 }
 
+@media (max-width: 480px) {
+  .pileta-luces {
+    display: none;
+  }
+
+  .bloque-pileta {
+    padding: 8px 8px 6px;
+  }
+
+  .bloque-pileta .nota {
+    margin-bottom: 4px;
+  }
+
+  .carril {
+    margin-bottom: 6px;
+  }
+
+  .carril-pista {
+    height: 50px;
+  }
+
+  .nadador,
+  .nadador-emoji {
+    width: 46px;
+    height: 46px;
+  }
+
+  .carril-nombre,
+  .carril-metros {
+    font-size: 0.92rem;
+  }
+}
+
 @media (max-width: 360px) {
   .grilla-sedes {
     grid-template-columns: 1fr;
@@ -747,7 +794,7 @@ h2 {
   }
 
   .carril-pista {
-    height: 92px;
+    height: 64px;
   }
 
   .nadador,
@@ -812,8 +859,7 @@ h2 {
   .luces,
   .ola,
   .pileta-luces,
-  .selector,
-  .selector-ayuda {
+  .selector {
     display: none;
   }
 
