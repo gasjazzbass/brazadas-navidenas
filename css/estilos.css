@@ -15,10 +15,10 @@
   --paper: var(--seasalt);
   --card: var(--alice);
   --line: rgba(14, 30, 53, 0.16);
-  --c-arguello: var(--delft);
-  --c-cerro: var(--orange);
-  --c-dean: var(--ultramarine);
-  --c-ruta: var(--iris);
+  --c-arguello: var(--orange);
+  --c-cerro: var(--iris);
+  --c-dean: var(--cornflower);
+  --c-ruta: var(--coral);
   --shadow: 0 10px 28px rgba(14, 30, 53, 0.08);
   --radius: 18px;
   --ancho: min(1120px, calc(100% - 32px));
@@ -130,28 +130,8 @@ main,
 }
 
 .logo-encabezado {
-  margin: 0 auto 2px;
-}
-
-.org-linea {
-  margin: 0;
-  font-size: 0.72rem;
-  line-height: 1.2;
-}
-
-.org {
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--delft);
-}
-
-.lugar {
-  color: var(--ink-soft);
-}
-
-.lugar::before {
-  content: " · ";
+  height: 46px;
+  margin: 0 auto 4px;
 }
 
 h1,
@@ -493,16 +473,24 @@ h2 {
 .marca {
   display: inline-block;
   width: 0.72em;
-  height: 0.72em;
-  margin-right: 0.4em;
-  vertical-align: -0.05em;
-  background: currentColor;
+  height: 0.92em;
+  margin-right: 0.35em;
+  vertical-align: -0.12em;
+  background-color: currentColor;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M12 1.6c.3 0 7.2 8.1 7.2 13.2a7.2 7.2 0 1 1-14.4 0C4.8 9.7 11.7 1.6 12 1.6z'/%3E%3C/svg%3E");
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M12 1.6c.3 0 7.2 8.1 7.2 13.2a7.2 7.2 0 1 1-14.4 0C4.8 9.7 11.7 1.6 12 1.6z'/%3E%3C/svg%3E");
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
 }
 
-.marca-arguello { background: var(--c-arguello); border-radius: 50%; }
-.marca-cerro { background: var(--c-cerro); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
-.marca-dean-funes { background: var(--c-dean); border-radius: 2px; }
-.marca-ruta-20 { background: var(--c-ruta); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.marca-arguello { background-color: var(--c-arguello); }
+.marca-cerro { background-color: var(--c-cerro); }
+.marca-dean-funes { background-color: var(--c-dean); }
+.marca-ruta-20 { background-color: var(--c-ruta); }
 
 .grilla-dias {
   display: grid;
