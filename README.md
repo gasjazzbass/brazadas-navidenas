@@ -88,7 +88,7 @@ Por eso se publica la pestaña entera, una sola vez, y hay una sola constante pa
 En el mismo archivo:
 
 ```javascript
-const ESCALA_METROS = 150000;
+const ESCALA_METROS = 500000;
 ```
 
 Sirve solo para ubicar a los nadadores en el carril: avanzan según `metros / ESCALA_METROS` y no pasan del final. No es un objetivo del evento. Para cambiar la escala, reemplazá el número.
