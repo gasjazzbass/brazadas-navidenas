@@ -15,7 +15,7 @@
    metros / ESCALA_METROS y no pasa del final. No es un objetivo.
    ============================================================ */
 const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSygG7g9wElRQiVBMa8GdCB8EJOdTl5j8Bsb69cTkGcV8bo1GvRBAWbKGLGHfSBBrnO_4i3QmA9xrea/pub?gid=1086998956&single=true&output=csv";
-const ESCALA_METROS = 150000;
+const ESCALA_METROS = 500000;
 const REFRESH_MS = 2 * 60 * 1000;
 const ZONA_CORDOBA = 'America/Argentina/Cordoba';
 
